@@ -43,6 +43,15 @@ const total = sortPosts(await getCollection('posts')).length;
             { label: '正式环境', href: 'https://agent.aileo.site/', requiresLogin: true },
           ]}
         />
+        <ProjectCard
+          title="智能旅行助手"
+          subtitle="AI Agent · LangGraph · MCP"
+          description="基于 LangGraph 与 MCP 构建的旅行规划 Agent，支持智能行程规划、地图可视化、预算估算与自然语言调整。"
+          links={[
+            { label: '项目文档', href: 'https://travel-agent.aileo.site/', primary: true },
+            { label: '源码仓库', href: 'https://github.com/leocs2417/travel-agent-assistant' },
+          ]}
+        />
       </div>
     </section>
 
