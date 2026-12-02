@@ -1,4 +1,6 @@
 ---
+import GitHubIcon from './GitHubIcon.astro';
+
 interface Props {
   title: string;
   subtitle: string;
@@ -8,6 +10,7 @@ interface Props {
     href?: string;
     primary?: boolean;
     requiresLogin?: boolean;
+    icon?: 'github';
   }[];
 }
 
@@ -19,7 +22,7 @@ const { title, subtitle, description, links } = Astro.props;
   <p class="p-desc">{description}</p>
 
   <div class="p-actions">
-    {links.map(({ label, href, primary, requiresLogin }) => {
+    {links.map(({ label, href, primary, requiresLogin, icon }) => {
       const Tag = href ? 'a' : 'span';
 
       return (
@@ -36,6 +39,7 @@ const { title, subtitle, description, links } = Astro.props;
               <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
             </svg>
           )}
+          {icon === 'github' && <GitHubIcon />}
           <span>{label}</span>
           {requiresLogin && <span class="sr-only">（需要登录）</span>}
           {!href && <span class="sr-only">（待上线）</span>}
@@ -92,7 +96,7 @@ const { title, subtitle, description, links } = Astro.props;
     white-space: nowrap;
   }
 
-  .p-action svg {
+  .p-action :global(svg) {
     width: 14px;
     height: 14px;
     flex: none;
